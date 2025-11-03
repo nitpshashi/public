@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ZustEat - Discover the Best Restaurants</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="container">
+            <a href="/" class="logo" style="font-size: 24px; font-weight: bold; text-decoration: none;">
+                <span style="color: black;">Zust</span><span style="color: green;">Eat</span>
+            </a>
+
+            <div class="search-container">
+                <input type="text" placeholder="Search for restaurants, cuisines...">
+                <button><i class="fas fa-search"></i></button>
+            </div>
+            <div class="nav-links">
+                <a href="#" class="active">Home</a>
+                <a href="#">Restaurants</a>
+                <a href="#">Offers</a>
+                <a href="#" id="cartLink">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="cart-count">0</span>
+                </a>
+                <div class="toggle-container">
+                    <span>User</span>
+                    <label class="switch">
+                        <input type="checkbox" id="roleToggle">
+                        <span class="slider round"></span>
+                    </label>
+                    <span>Partner</span>
+                </div>
+                <a href="#" class="btn-login">Login</a>
+            </div>
+            <div class="mobile-menu">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1>Discover the <span>Best Food & Drinks</span> in Your City</h1>
+                <p>Order from your favorite restaurants or join us as a partner to grow your business</p>
+                <div class="hero-buttons">
+                    <a href="#" class="btn-primary">Order Now</a>
+                    <a href="#" class="btn-secondary" id="partnerBtn">Partner With Us</a>
+                </div>
+            </div>
+            <div class="hero-image">
+                <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836" alt="Delicious Food">
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works Section -->
+    <section class="how-it-works">
+        <div class="container">
+            <h2>How It Works</h2>
+            <div class="steps">
+                <div class="step">
+                    <div class="step-icon">
+                        <i class="fas fa-map-marker-alt"></i>
+                    </div>
+                    <h3>Choose Location</h3>
+                    <p>Enter your delivery address to find restaurants near you</p>
+                </div>
+                <div class="step">
+                    <div class="step-icon">
+                        <i class="fas fa-utensils"></i>
+                    </div>
+                    <h3>Order Food</h3>
+                    <p>Browse menus and add items to your cart</p>
+                </div>
+                <div class="step">
+                    <div class="step-icon">
+                        <i class="fas fa-truck"></i>
+                    </div>
+                    <h3>Fast Delivery</h3>
+                    <p>Get your food delivered quickly to your doorstep</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Popular Restaurants Section -->
+    <section class="restaurants">
+        <div class="container">
+            <div class="section-header">
+                <h2>Popular Restaurants</h2>
+                <a href="#" class="see-all">See All</a>
+            </div>
+            <div class="restaurant-grid" id="restaurantGrid">
+                <!-- Dynamic content will be loaded from Firebase -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Restaurant Menu Modal -->
+    <div class="modal" id="menuModal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <div class="modal-header">
+                <h2 id="restaurantName"></h2>
+                <div class="restaurant-rating">
+                    <i class="fas fa-star"></i>
+                    <span id="restaurantRating"></span>
+                </div>
+            </div>
+            <div class="menu-categories" id="menuCategories">
+                <!-- Categories will be loaded here -->
+            </div>
+            <div class="menu-items" id="menuItems">
+                <!-- Menu items will be loaded here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Cart Modal -->
+    <div class="modal" id="cartModal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <h2>Your Order</h2>
+            <div class="cart-items" id="cartItems">
+                <!-- Cart items will be loaded here -->
+            </div>
+            <div class="cart-summary">
+                <div class="cart-total">
+                    <span>Total:</span>
+                    <span id="cartTotal">₹0</span>
+                </div>
+                <button class="btn-primary" id="checkoutBtn">Proceed to Checkout</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Partner Dashboard (Hidden by default) -->
+    <section class="partner-dashboard" id="partnerDashboard">
+        <div class="container">
+            <h2>Partner Dashboard</h2>
+            <div class="partner-stats">
+                <div class="stat-card">
+                    <h3>Today's Orders</h3>
+                    <p id="todaysOrders">0</p>
+                </div>
+                <div class="stat-card">
+                    <h3>Total Earnings</h3>
+                    <p id="totalEarnings">₹0</p>
+                </div>
+                <div class="stat-card">
+                    <h3>Customer Rating</h3>
+                    <p id="customerRating">4.5</p>
+                </div>
+            </div>
+            <div class="qr-code-section">
+                <h3>Download Partner App</h3>
+                <div class="qr-code-container">
+                    <img src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=https://zaikaapp.com/partner-app" alt="Partner App QR Code">
+                    <p>Scan to download the Zust Partner application</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- App Download Section -->
+    <section class="app-download">
+        <div class="container">
+            <div class="app-content">
+                <h2>Get the Zust Mobile App</h2>
+                <p>Download our app for faster ordering, exclusive deals, and more features</p>
+                <div class="app-buttons">
+                    <a href="#"><img src="https://via.placeholder.com/150x50?text=App+Store" alt="App Store"></a>
+                    <a href="#"><img src="https://via.placeholder.com/150x50?text=Google+Play" alt="Google Play"></a>
+                </div>
+            </div>
+            <div class="app-image">
+                <img src="https://via.placeholder.com/300x500?text=Mobile+App" alt="Mobile App">
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h3>ZustEat</h3>
+                    <p>Discover the best dining experiences in your city</p>
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h3>Company</h3>
+                    <ul>
+                        <li><a href="#">About Us</a></li>
+                        <li><a href="#">Careers</a></li>
+                        <li><a href="#">Blog</a></li>
+                        <li><a href="#">Press</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h3>For Foodies</h3>
+                    <ul>
+                        <li><a href="#">Code of Conduct</a></li>
+                        <li><a href="#">Community</a></li>
+                        <li><a href="#">Verified Users</a></li>
+                        <li><a href="#">Developers</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h3>For Partners</h3>
+                    <ul>
+                        <li><a href="#">Partner With Us</a></li>
+                        <li><a href="#">Business App</a></li>
+                        <li><a href="#">Business Blog</a></li>
+                        <li><a href="#">Restaurant Widgets</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2023 Zust. All rights reserved.</p>
+                <div class="footer-links">
+                    <a href="privacy.html">Privacy Policy</a>
+                    <a href="terms.html">Terms & Conditions</a>
+                    <a href="refund_policy.html">Refund Policy</a>
+                    <a href="#">Sitemap</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Firebase SDK -->
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-firestore.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-auth.js"></script>
+    
+    <script src="firebase.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
+
+
+
+
+
+

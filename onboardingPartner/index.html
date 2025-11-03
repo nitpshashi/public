@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Become a ZusTeat Field Partner - Restaurant Onboarding Agent</title>
+
+    <!-- External CSS -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Internal CSS -->
+    <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+    <div class="onboarding-container">
+        <!-- Left Panel -->
+        <div class="left-panel">
+            <div class="logo">
+                <i class="fas fa-user-tie"></i>
+                ZusTeat Field Partner
+            </div>
+            <h2 style="font-size: 28px; margin-bottom: 15px;">Earn as a Restaurant Onboarding Agent</h2>
+            <p style="opacity: 0.9; margin-bottom: 30px; line-height: 1.6;">
+                Join our network of field partners and help restaurants grow with ZusTeat. Earn commissions while building your own business.
+            </p>
+            <ul class="benefits-list">
+                <li><i class="fas fa-check-circle"></i> Earn attractive commissions on every restaurant onboarded</li>
+                <li><i class="fas fa-check-circle"></i> Flexible working hours and locations</li>
+                <li><i class="fas fa-check-circle"></i> Training and certification provided</li>
+                <li><i class="fas fa-check-circle"></i> Dedicated partner support team</li>
+                <li><i class="fas fa-check-circle"></i> Performance-based bonuses and incentives</li>
+                <li><i class="fas fa-check-circle"></i> Professional onboarding kit and materials</li>
+            </ul>
+        </div>
+
+        <!-- Right Panel -->
+        <div class="right-panel">
+            <div class="progress-bar">
+                <div class="progress" id="progress"></div>
+            </div>
+
+            <div class="step-indicator">
+                <div class="step active" data-step="1">
+                    <div class="step-circle">1</div>
+                    <div class="step-label">Personal Info</div>
+                </div>
+                <div class="step" data-step="2">
+                    <div class="step-circle">2</div>
+                    <div class="step-label">Documents</div>
+                </div>
+                <div class="step" data-step="3">
+                    <div class="step-circle">3</div>
+                    <div class="step-label">Area & Banking</div>
+                </div>
+                <div class="step" data-step="4">
+                    <div class="step-circle">4</div>
+                    <div class="step-label">Complete</div>
+                </div>
+            </div>
+
+            <!-- Step 1: Personal Information -->
+            <div class="form-step active" id="step1">
+                <h3 class="form-title">Personal Information</h3>
+                <p class="form-subtitle">Tell us about yourself</p>
+
+                <div class="form-group">
+                    <label class="required">Full Name</label>
+                    <input type="text" id="fullName" placeholder="Enter your full name" required>
+                </div>
+
+                <div class="form-group">
+                    <label class="required">Email Address</label>
+                    <input type="email" id="email" placeholder="Enter email address" required>
+                </div>
+
+                <div class="form-group">
+                    <label class="required">Phone Number</label>
+                    <input type="tel" id="phone" placeholder="Enter phone number" required>
+                </div>
+
+                <div class="form-group">
+                    <label class="required">Date of Birth</label>
+                    <input type="date" id="dob" required>
+                </div>
+
+                <div class="form-group">
+                    <label class="required">Permanent Address</label>
+                    <textarea id="address" rows="3" placeholder="Complete permanent address" required></textarea>
+                </div>
+
+                <div class="location-group">
+                    <div class="form-group">
+                        <label class="required">City</label>
+                        <input type="text" id="city" placeholder="Enter city" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="required">State</label>
+                        <input type="text" id="state" placeholder="Enter state" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="required">Pincode</label>
+                        <input type="text" id="pincode" placeholder="Enter pincode" required>
+                    </div>
+                </div>
+
+                <div class="btn-group">
+                    <button class="btn btn-secondary" disabled>Previous</button>
+                    <button class="btn btn-primary" data-action="next" data-step="1">Next</button>
+                </div>
+            </div>
+
+            <!-- Step 2: Documents Upload -->
+            <div class="form-step" id="step2">
+                <h3 class="form-title">Verification Documents</h3>
+                <p class="form-subtitle">Upload required documents for verification</p>
+
+                <div class="form-group">
+                    <label class="required">Aadhaar Card</label>
+                    <div class="file-upload" data-file-input="aadhaarFile">
+                        <i class="fas fa-cloud-upload-alt"></i>
+                        <p>Click to upload Aadhaar Card (Front & Back)</p>
+                        <p style="font-size: 12px; color: #6b7280;">PDF, JPG, PNG (Max 5MB)</p>
+                        <input type="file" id="aadhaarFile" class="file-input" accept=".pdf,.jpg,.jpeg,.png" multiple>
+                    </div>
+                    <div id="aadhaarFilesNames" class="document-preview"></div>
+                </div>
+
+                <div class="form-group">
+                    <label class="required">PAN Card</label>
+                    <div class="file-upload" data-file-input="panFile">
+                        <i class="fas fa-cloud-upload-alt"></i>
+                        <p>Click to upload PAN Card</p>
+                        <p style="font-size: 12px; color: #6b7280;">PDF, JPG, PNG (Max 5MB)</p>
+                        <input type="file" id="panFile" class="file-input" accept=".pdf,.jpg,.jpeg,.png">
+                    </div>
+                    <div class="file-name" id="panFileName"></div>
+                </div>
+
+                <div class="form-group">
+                    <label>Educational Certificate (Optional)</label>
+                    <div class="file-upload" data-file-input="educationFile">
+                        <i class="fas fa-cloud-upload-alt"></i>
+                        <p>Click to upload Educational Certificate</p>
+                        <p style="font-size: 12px; color: #6b7280;">PDF, JPG, PNG (Max 5MB)</p>
+                        <input type="file" id="educationFile" class="file-input" accept=".pdf,.jpg,.jpeg,.png">
+                    </div>
+                    <div class="file-name" id="educationFileName"></div>
+                </div>
+
+                <div class="form-group">
+                    <label class="required">Passport Size Photo</label>
+                    <div class="file-upload" data-file-input="photoFile">
+                        <i class="fas fa-cloud-upload-alt"></i>
+                        <p>Click to upload Passport Size Photo</p>
+                        <p style="font-size: 12px; color: #6b7280;">JPG, PNG (Max 2MB)</p>
+                        <input type="file" id="photoFile" class="file-input" accept=".jpg,.jpeg,.png">
+                    </div>
+                    <div class="file-name" id="photoFileName"></div>
+                </div>
+
+                <div class="form-group">
+                    <label>Experience Certificate (Optional)</label>
+                    <div class="file-upload" data-file-input="experienceFile">
+                        <i class="fas fa-cloud-upload-alt"></i>
+                        <p>Click to upload Experience Certificate</p>
+                        <p style="font-size: 12px; color: #6b7280;">PDF, JPG, PNG (Max 5MB)</p>
+                        <input type="file" id="experienceFile" class="file-input" accept=".pdf,.jpg,.jpeg,.png">
+                    </div>
+                    <div class="file-name" id="experienceFileName"></div>
+                </div>
+
+                <div class="btn-group">
+                    <button class="btn btn-secondary" data-action="prev" data-step="2">Previous</button>
+                    <button class="btn btn-primary" onclick="nextStep(2)">Next</button>
+                </div>
+            </div>
+
+            <!-- Step 3: Area & Banking -->
+            <div class="form-step" id="step3">
+                <h3 class="form-title">Area & Banking Details</h3>
+                <p class="form-subtitle">Provide your preferred working areas and banking information</p>
+
+                <div class="commission-structure">
+                    <h4><i class="fas fa-chart-line"></i> Commission Structure</h4>
+                    <div class="commission-item">
+                        <span>Basic Commission per Restaurant:</span>
+                        <strong>₹500 - ₹1500</strong>
+                    </div>
+                    <div class="commission-item">
+                        <span>Performance Bonus (Monthly):</span>
+                        <strong>Up to ₹5000</strong>
+                    </div>
+                    <div class="commission-item">
+                        <span>Quick Onboarding Bonus:</span>
+                        <strong>₹200 per restaurant</strong>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="required">Preferred Working Cities</label>
+                    <textarea id="workingCities" rows="2" placeholder="List cities where you want to work (comma separated)" required></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label class="required">Areas/Localities you can cover</label>
+                    <textarea id="workingAreas" rows="3" placeholder="List specific areas or localities you can cover" required></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label class="required">Bank Name</label>
+                    <input type="text" id="bankName" placeholder="Enter bank name" required>
+                </div>
+
+                <div class="form-group">
+                    <label class="required">Account Holder Name</label>
+                    <input type="text" id="accountHolderName" placeholder="Enter account holder name" required>
+                </div>
+
+                <div class="form-group">
+                    <label class="required">Account Number</label>
+                    <input type="text" id="accountNumber" placeholder="Enter account number" required>
+                </div>
+
+                <div class="form-group">
+                    <label class="required">IFSC Code</label>
+                    <input type="text" id="ifscCode" placeholder="Enter IFSC code" required>
+                </div>
+
+                <div class="form-group">
+                    <label>UPI ID (Optional)</label>
+                    <input type="text" id="upiId" placeholder="Enter UPI ID for quick payments">
+                </div>
+
+                <div class="form-group">
+                    <div class="checkbox-group">
+                        <input type="checkbox" id="termsAgreement" required>
+                        <label class="checkbox-label">
+                            I agree to the <a href="#" target="_blank">Field Partner Agreement</a> and
+                            <a href="#" target="_blank">Commission Policy</a>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <div class="checkbox-group">
+                        <input type="checkbox" id="dataAccuracy" required>
+                        <label class="checkbox-label">
+                            I declare that all information provided is true and accurate
+                        </label>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <div class="checkbox-group">
+                        <input type="checkbox" id="backgroundCheck" required>
+                        <label class="checkbox-label">
+                            I consent to background verification and checks
+                        </label>
+                    </div>
+                </div>
+
+                <div class="btn-group">
+                    <button class="btn btn-secondary" onclick="prevStep(3)">Previous</button>
+                    <button class="btn btn-primary" id="submitBtn" data-action="submit">Submit Application</button>
+                </div>
+            </div>
+
+            <!-- Step 4: Success -->
+            <div class="form-step" id="step4">
+                <div class="success-message">
+                    <div class="success-icon">
+                        <i class="fas fa-check-circle"></i>
+                    </div>
+                    <h3 class="form-title">Application Submitted Successfully!</h3>
+                    <p class="form-subtitle">
+                        Thank you for your interest in becoming a ZusTeat Field Partner. Our team will verify your application and contact you within 24-48 hours for the next steps.
+                    </p>
+                    <div style="background: #f0fdf4; padding: 20px; border-radius: 10px; margin: 20px 0;">
+                        <p style="color: #059669; font-size: 14px; margin-bottom: 10px;">
+                            <strong>Next Steps:</strong>
+                        </p>
+                        <ul style="text-align: left; color: #374151; font-size: 14px; line-height: 1.6;">
+                            <li>Document verification (1-2 business days)</li>
+                            <li>Background check completion</li>
+                            <li>Training session scheduling</li>
+                            <li>Onboarding kit dispatch</li>
+                        </ul>
+                    </div>
+                    <p style="color: #6b7280; font-size: 14px; margin-top: 20px;">
+                        Application ID: <strong id="applicationId"></strong>
+                    </p>
+                    <button class="btn btn-primary" id="reloadBtn" style="margin-top: 30px;">
+                        Apply for Another Person
+                    </button>
+                </div>
+            </div>
+
+            <!-- Loading State -->
+            <div class="loading" id="loading">
+                <div class="spinner"></div>
+                <p>Submitting your application...</p>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- Firebase SDKs -->
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-firestore.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-storage.js"></script>
+
+
+    <!-- Your custom scripts with relative paths -->
+    <script src="../assets/js/firebase-config.js"></script>
+    <script src="../assets/js/form-validation.js"></script>
+    <script src="../assets/js/app.js"></script>
+
+</body>
+</html>

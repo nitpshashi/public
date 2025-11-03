@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ZustEat Restaurant Partner Brochure</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap');
+
+  body {
+    font-family: 'Poppins', sans-serif;
+    margin: 0;
+    padding: 0;
+    background: linear-gradient(135deg, #121212, #1f1f1f);
+    color: #fff;
+  }
+
+  .brochure {
+    width: 210mm;
+    height: 297mm;
+    background: #101010;
+    margin: auto;
+    padding: 30px 40px;
+    box-sizing: border-box;
+    background: linear-gradient(145deg, #181818, #242424);
+  }
+
+  .header {
+    text-align: center;
+    margin-bottom: 25px;
+  }
+
+  .header h1 {
+    font-size: 34px;
+    color: #ff8c00;
+    letter-spacing: 1px;
+  }
+
+  .header h2 {
+    color: #fff;
+    font-weight: 500;
+    margin-top: -8px;
+  }
+
+  .tagline {
+    background: linear-gradient(90deg, #ff8c00, #ffb347);
+    color: #000;
+    font-weight: 600;
+    padding: 8px 18px;
+    display: inline-block;
+    border-radius: 25px;
+    margin-top: 10px;
+  }
+
+  .section {
+    margin-top: 25px;
+  }
+
+  h3 {
+    color: #ffb347;
+    border-left: 4px solid #ff8c00;
+    padding-left: 10px;
+    margin-bottom: 10px;
+  }
+
+  .points {
+    margin-left: 15px;
+  }
+
+  .points li {
+    margin-bottom: 6px;
+    line-height: 1.5;
+  }
+
+  .plan-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+    text-align: center;
+    border-radius: 10px;
+    overflow: hidden;
+  }
+
+  .plan-table th {
+    background: #ff8c00;
+    color: #000;
+    padding: 10px;
+    font-size: 16px;
+  }
+
+  .plan-table td {
+    background: #1c1c1c;
+    border: 1px solid #333;
+    padding: 10px;
+    font-size: 14px;
+  }
+
+  .highlight {
+    color: #ffb347;
+    font-weight: 600;
+  }
+
+  .pricing-box {
+    display: flex;
+    justify-content: space-around;
+    margin-top: 25px;
+  }
+
+  .price-card {
+    width: 45%;
+    background: linear-gradient(160deg, #202020, #2a2a2a);
+    border-radius: 14px;
+    text-align: center;
+    padding: 20px;
+    border: 1px solid #333;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+
+  .price-card:hover {
+    transform: scale(1.03);
+    box-shadow: 0 0 20px rgba(255, 140, 0, 0.4);
+  }
+
+  .price-card h4 {
+    color: #ff8c00;
+    margin-bottom: 8px;
+  }
+
+  .price-card .price {
+    font-size: 26px;
+    color: #fff;
+    font-weight: 700;
+  }
+
+  .price-card p {
+    font-size: 13px;
+    color: #ccc;
+  }
+
+  .cta {
+    text-align: center;
+    margin-top: 40px;
+    background: linear-gradient(90deg, #ff8c00, #ffb347);
+    color: #000;
+    font-weight: 600;
+    padding: 12px;
+    border-radius: 30px;
+    font-size: 18px;
+    display: inline-block;
+  }
+
+  .footer {
+    text-align: center;
+    margin-top: 35px;
+    color: #aaa;
+    font-size: 13px;
+  }
+
+  @media print {
+    body {
+      background: none;
+    }
+    .brochure {
+      box-shadow: none;
+      border: none;
+    }
+  }
+</style>
+</head>
+<body>
+  <div class="brochure">
+    <div class="header">
+      <h1>ZustEat Partner Program</h1>
+      <h2>Empowering Local Food Heroes 🍽️</h2>
+      <div class="tagline">1 Month FREE Pro Trial — Start Earning Instantly!</div>
+    </div>
+
+    <div class="section">
+      <h3>🚀 Why Partner with ZustEat?</h3>
+      <ul class="points">
+        <li><strong>Zero Commission:</strong> Keep 100% of your earnings — no hidden cuts.</li>
+        <li><strong>Instant Setup:</strong> Get your restaurant live in minutes.</li>
+        <li><strong>Local Ads:</strong> Promote your restaurant to nearby hungry customers.</li>
+        <li><strong>Powerful Dashboard:</strong> Manage orders, stock, and analytics with ease.</li>
+        <li><strong>Secure Payments:</strong> Razorpay integrated with instant settlements.</li>
+      </ul>
+    </div>
+
+    <div class="section">
+      <h3>💡 Feature Comparison</h3>
+      <table class="plan-table">
+        <tr>
+          <th>Feature</th>
+          <th>Free Plan</th>
+          <th>Pro Plan</th>
+        </tr>
+        <tr><td>Commission</td><td>0%</td><td>0%</td></tr>
+        <tr><td>Online Orders</td><td>✔️</td><td>✔️</td></tr>
+        <tr><td>Dashboard & Analytics</td><td>Basic</td><td>Advanced Insights</td></tr>
+        <tr><td>Delivery Management</td><td>—</td><td>✔️ Full Control</td></tr>
+        <tr><td>Marketing & Local Ads</td><td>—</td><td>✔️</td></tr>
+        <tr><td>Priority Listing</td><td>—</td><td>✔️</td></tr>
+        <tr><td>Support</td><td>Email</td><td>24×7 Chat/Call</td></tr>
+      </table>
+    </div>
+
+    <div class="pricing-box">
+      <div class="price-card">
+        <h4>Free Plan</h4>
+        <div class="price">₹0 / month</div>
+        <p>Includes <span class="highlight">₹499 activation fee</span> (10% markup included)<br>
+        Perfect for small restaurants starting online</p>
+      </div>
+      <div class="price-card">
+        <h4>Pro Plan</h4>
+        <div class="price">₹599 / month</div>
+        <p>Includes <span class="highlight">₹499 activation fee</span> (10% markup included)<br>
+        Get 1st month <span class="highlight">FREE</span> + advanced tools & ads</p>
+      </div>
+    </div>
+
+    <div class="section" style="text-align:center;">
+      <div class="cta">Join ZustEat Today — Start Your Growth Journey 🚀</div>
+    </div>
+
+    <div class="footer">
+      ZustEat — Transparent. Profitable. Future-Ready.<br>
+      Visit: <span style="color:#ffb347;">www.zusteat.pro</span>
+    </div>
+  </div>
+</body>
+</html>

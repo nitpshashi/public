@@ -1,0 +1,13 @@
+[
+  {
+    "relation": [ "delegate_permission/common.handle_all_urls" ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.shashikant.cricfoodsrestaurant",
+      "sha256_cert_fingerprints": [
+        "73:92:66:17:6C:31:28:A3:CC:D4:1C:32:9B:02:52:F4:73:FA:99:8E:A1:B3:F6:B2:56:B3:54:76:DC:62:23:3C", // Release
+        "44:A1:7A:E1:EE:98:03:D9:A1:FE:96:0F:91:F2:BE:04:91:B3:0C:3F:6A:61:72:1B:58:A6:21:A0:DF:0E:C8:B1" // Debug
+      ]
+    }
+  }
+]
